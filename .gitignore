@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+*.csv
+*.zip
+private_case/
+upload/
+data/
+.DS_Store
+.vercel/
