@@ -1,0 +1,13 @@
+{
+  "name": "estoque-em-foco",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs",
+    "start": "python3 -m http.server 8000 --directory dist",
+    "build": "node --check dist/engine.mjs && node --check dist/app.mjs"
+  },
+  "engines": {"node": ">=22"},
+  "description": "Agente de planejamento de estoque com aprendizado de demanda e simulação de políticas de compra."
+}
