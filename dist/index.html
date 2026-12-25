@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
+<title>Estoque em Foco | Planejamento inteligente</title>
+<meta name="description" content="Previsão de demanda e agente de decisões de estoque com simulação de compras.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><strong>Estoque<span> em Foco</span></strong><small>Planejamento inteligente</small></div></div>
+    <div class="nav-label">GESTÃO</div>
+    <nav aria-label="Navegação principal">
+      <button class="nav active" data-page="overview"><span aria-hidden="true">▦</span> Visão geral</button>
+      <button class="nav" data-page="plan"><span aria-hidden="true">▤</span> Plano de compras</button>
+      <button class="nav" data-page="inventory"><span aria-hidden="true">▥</span> Estoque e ruptura</button>
+      <button class="nav" data-page="agent"><span aria-hidden="true">✦</span> Agente de IA</button>
+      <button class="nav" data-page="method"><span aria-hidden="true">ⓘ</span> Metodologia</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="privacy"><span>●</span><div><b>Dados protegidos</b><small>Processamento local no navegador</small></div></div><button id="demoBtn" class="side-action">Carregar demonstração</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><button id="mobileNav" class="mobile-nav" aria-label="Abrir menu">☰</button><span class="breadcrumb">Gestão de estoque</span><span class="breadcrumb sep">/</span><span id="crumb" class="crumb">Visão geral</span></div><div class="top-actions"><button id="paramsBtn" class="btn secondary">⚙ <span>Parâmetros</span></button><button id="importBtn" class="btn primary">＋ <span>Importar ZIP</span></button><input type="file" id="file" accept=".zip,application/zip" hidden></div></header>
+    <div class="content">
+      <div id="notice" class="notice" role="status"><span class="notice-icon">i</span><div><b>Ambiente de demonstração</b><span>Importe a base de estoque para analisar seus dados. Este exemplo é fictício.</span></div><button id="dismiss" aria-label="Fechar aviso">×</button></div>
+      <div id="progress" role="status" aria-live="polite" hidden><div class="spinner"></div><div id="progressText">Analisando a base...</div></div>
+      <div id="error" role="alert" hidden></div>
+      <div id="view" aria-live="polite"></div>
+      <footer>Estoque em Foco <span>·</span> Ferramenta de apoio à decisão. Valores projetados não são resultados realizados.</footer>
+    </div>
+  </main>
+</div>
+<dialog id="paramsDialog">
+  <form id="paramsForm"><div class="modal-header"><div><h2>Parâmetros de simulação</h2><p>Altere as premissas e execute novamente o agente.</p></div><button type="button" class="close" id="closeParams" aria-label="Fechar">×</button></div>
+  <div class="form-grid">
+    <label>Orçamento de compras (R$)<input name="budget" type="number" min="0" step=".01" required></label>
+    <label>Meta de atendimento por SKU (%)<input name="service" type="number" min="50" max="99.9" step=".1" required></label>
+    <label>Início do plano<input name="start" type="date" required></label>
+    <label>Fim do plano<input name="end" type="date" required></label>
+    <label>Custo de capital anual (%)<input name="capital" type="number" min="0" max="100" step=".1" required></label>
+    <label>Custo de armazenagem mensal (%)<input name="storage" type="number" min="0" max="100" step=".1" required></label>
+    <label>Desconto máximo (%)<input name="discount" type="number" min="0" max="100" step=".1" required></label>
+    <label class="check"><input name="includePending" type="checkbox"> Considerar compras ainda não recebidas</label>
+  </div>
+  <div id="campaignFields"></div><div class="form-help">O aumento de demanda de campanhas é uma hipótese ajustável; datas e restrições vêm dos parâmetros importados quando disponíveis.</div>
+  <div class="modal-footer"><button class="btn secondary" type="button" id="cancelParams">Cancelar</button><button class="btn primary" type="submit">Executar agente</button></div></form>
+</dialog>
+<dialog id="detailDialog"><div id="detailContent"></div></dialog>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
