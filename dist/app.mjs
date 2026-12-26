@@ -21,7 +21,7 @@ const pause=()=>new Promise(r=>setTimeout(r,45));
 function setBusy(on,text=''){busy=on;$('#progress').hidden=!on;$('#progressText').textContent=text;for(const s of ['#importBtn','#paramsBtn','#demoBtn'])$(s).disabled=on;}
 function showError(e){$('#error').hidden=false;$('#error').textContent=e?.message||String(e);}
 async function load(files,nextSource,name){
- if(busy)return;$('#error').hidden=true;setBusy(true,'Lendo os arquivos e verificando a qualidade da base...');try{await pause();let newData=dataset(await files());$('#progressText').textContent='Treinando modelos de demanda e simulando políticas de compra...';await pause();let newResult=runAgent(newData);data=newData;result=newResult;source=nextSource;fileName=name;$('#notice').hidden=false;renderNotice();go('overview');}catch(e){showError(e);}finally{setBusy(false);}
+ if(busy)return;$('#error').hidden=true;setBusy(true,'Lendo os arquivos e verificando a qualidade da base...');try{await pause();let newData=dataset(await files());$('#progressText').textContent='Treinando modelos de demanda e simulando políticas de compra...';await pause();let newResult=runAgent(newData);data=newData;result=newResult;source=nextSource;fileName=name;$('.sidebar nav').style.display='';$('#paramsBtn').style.display='';$('#notice').hidden=false;renderNotice();go('overview');}catch(e){showError(e);}finally{setBusy(false);}
 }
 function renderNotice(){
   let n=$('#notice');n.querySelector('b').textContent=source==='demo'?'Ambiente de demonstração':'Base importada';
@@ -142,4 +142,8 @@ function openParams(){if(!result||busy)return;const p=result.params,f=$('#params
 $('#paramsBtn').onclick=openParams;$('#closeParams').onclick=$('#cancelParams').onclick=()=>$('#paramsDialog').close();
 $('#paramsForm').onsubmit=e=>{e.preventDefault();let f=e.currentTarget.elements,p={...result.params,budget:Number(f.budget.value),start:day(f.start.value),end:day(f.end.value),service:Number(f.service.value)/100,capital:Number(f.capital.value)/100,storage:Number(f.storage.value)/100,discount:Number(f.discount.value)/100,includePending:f.includePending.checked,camp:result.params.camp.map((c,i)=>({...c,factor:Number(f['camp'+i].value)}))};$('#paramsDialog').close();recalculate(p);};
 async function recalculate(p){if(busy)return;$('#error').hidden=true;setBusy(true,'Agente comparando políticas e validando as novas ordens...');try{await pause();result=runAgent(data,p);render();}catch(e){showError(e);}finally{setBusy(false);}}
-load(async()=>demoFiles(),'demo','');
+if(/analise(?:\.html)?$/.test(location.pathname)){
+  $('.sidebar nav').style.display='none';$('#paramsBtn').style.display='none';
+  view.innerHTML='<div class="heading"><div><h1>Análise privada por produto</h1><p>O diagnóstico agregado do caso está no painel inicial. Aqui você pode refazer o plano em nível de SKU.</p></div></div><section class="card"><h2>Escolha a base para o agente</h2><p>Selecione o ZIP que você já possui. O arquivo permanece neste dispositivo, e o agente calcula compras, quantidades, datas e fornecedores. Se desejar apenas explorar a ferramenta, use a demonstração fictícia.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="privateImport">Selecionar arquivo da base</button><button class="btn secondary" id="privateDemo">Experimentar com exemplo fictício</button></div></section>';
+  $('#privateImport').onclick=()=>$('#file').click();$('#privateDemo').onclick=()=>load(async()=>demoFiles(),'demo','');
+}else load(async()=>demoFiles(),'demo','');
